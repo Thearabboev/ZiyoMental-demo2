@@ -1,0 +1,80 @@
+<!--  -->
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kurs — ZiyoMental</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="header"><div class="container"><div class="brand">ZiyoMental — Demo</div></div></header>
+  <nav class="nav">
+    <a href="index.html">Bosh sahifa</a>
+    <a href="courses.html">Kurslar</a>
+    <a href="teachers.html">Ustozlar</a>
+    <a href="pricing.html">Narxlar</a>
+    <a href="contact.html">Aloqa</a>
+  </nav>
+
+  <main class="container">
+    <div id="content" class="card">
+      <h1 id="c-title">Kurs nomi</h1>
+      <p id="c-desc" class="small">Kurs haqida qisqacha.</p>
+
+      <ul class="list" style="margin-top:12px">
+        <li><strong>Narxi:</strong> <span id="c-price">—</span></li>
+        <li><strong>Haftada:</strong> <span id="c-week">—</span></li>
+        <li><strong>Davomiylik:</strong> <span id="c-duration">—</span></li>
+        <li><strong>Ustoz:</strong> <span id="c-teacher">—</span></li>
+      </ul>
+
+      <div style="margin-top:12px">
+        <a class="btn" id="enroll" href="contact.html">Ro‘yxatdan o‘tish</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© 2025 ZiyoMental — Demo</footer>
+
+  <script src="assets/script.js"></script>
+  <script>
+    // Simple client-side routing for demo: read ?slug= and show content
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('slug') || 'arab-basic';
+    const data = {
+      'arab-basic': {
+        title:'Arab tili (Boshlang‘ich)',
+        desc:'Arab tilini bosqichma-bosqich o‘rgatamiz.',
+        price:'250 000 so‘m / oy',
+        week:'Haftada 3 marta',
+        duration:'3 oy',
+        teacher:'Hasanov Abdulaziz'
+      },
+      'eng-standard': {
+        title:'Ingliz tili (Standart)',
+        desc:'So‘zlashuv va grammatika ustida ishlaymiz.',
+        price:'300 000 so‘m / oy',
+        week:'Haftada 2 marta',
+        duration:'4 oy',
+        teacher:'Dilshodova Malika'
+      },
+      'mental': {
+        title:'Mental arifmetika',
+        desc:'Tez hisoblash va mantiqiy fikrlash.',
+        price:'280 000 so‘m / oy',
+        week:'Haftada 3 marta',
+        duration:'2 oy',
+        teacher:'Raxmonov Javohir'
+      }
+    };
+    const cur = data[slug] || data['arab-basic'];
+    document.getElementById('c-title').innerText = cur.title;
+    document.getElementById('c-desc').innerText = cur.desc;
+    document.getElementById('c-price').innerText = cur.price;
+    document.getElementById('c-week').innerText = cur.week;
+    document.getElementById('c-duration').innerText = cur.duration;
+    document.getElementById('c-teacher').innerText = cur.teacher;
+  </script>
+</body>
+</html>
